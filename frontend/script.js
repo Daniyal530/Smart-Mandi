@@ -1,4 +1,4 @@
-const API=window.SMART_MANDI_API||'http://localhost:3000/api';
+const API=window.SMART_MANDI_API||'https://smart-mandi-xbaz.onrender.com/api';
 const STEPS=['registered','slot_assigned','arrived','verified','graded','weighed','accepted','payment_processing','paid'];
 const LABELS={registered:'Registered',slot_assigned:'Slot assigned',arrived:'Arrived at centre',verified:'Crop verified',graded:'Quality graded',weighed:'Weighed',accepted:'Accepted',payment_processing:'Payment processing',paid:'Paid'};
 const CROP=['Onion','Soybean','Cotton','Jowar','Tur (Arhar)','Sugarcane'];
