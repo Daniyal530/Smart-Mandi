@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" id="htmlRoot">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Mandi | AgriPulse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+
+<header class="site-header">
+  <div class="topbar">
+    <div><a href="#" data-modal="screenreader">Screen Reader</a><a href="#" data-modal="sitemap">Sitemap</a><a href="#" data-modal="contact">Contact</a></div>
+    <div class="tools"><span>Text Size</span><button id="zoomOut">A-</button><button id="zoomReset">A</button><button id="zoomIn">A+</button><div class="lang"><button class="active" data-lang="en">English</button><button data-lang="mr">मराठी</button></div></div>
+  </div>
+  <div class="brand-wrap">
+    <div class="brand"><div class="emblem">महा</div><div><div class="dept">Department of Cooperation, Marketing &amp; Textiles — Government of Maharashtra</div><div class="brand-name">Smart Mandi</div><div class="subtitle">Capacity-aware procurement scheduling &amp; status tracking</div></div></div>
+    <div class="badges"><span>Digital Maharashtra</span><span>SIH 2026 Prototype</span></div>
+  </div>
+  <nav id="roleTabs" class="nav">
+    <button class="tab active" data-role="farmer">Farmer Portal</button>
+    <button class="tab" data-role="officer">Procurement Officer</button>
+    <button class="tab" data-role="admin">Admin Overview</button>
+    <button class="tab" data-role="compare">Research &amp; Gaps</button>
+  </nav>
+</header>
+
+<div class="notice"><b>NOTICE</b><span>Kharif registration is open at APMC Nanded and APMC Parbhani for the crops shown below. This is an SIH 2026 prototype, not a live government service.</span></div>
+
+<main id="mainContent">
+  <!-- FARMER -->
+  <section id="view-farmer" class="view">
+    <div class="panel" id="regPanel">
+      <div class="eyebrow">FARMER REGISTRATION</div><h1>Register your crop for procurement</h1>
+      <p class="muted">Enter your details once. Smart Mandi checks the selected centre's capacity before assigning a slot.</p>
+      <div class="grid2">
+        <label>Full name<input id="fName" placeholder="e.g. Ganesh Shinde" autocomplete="name"></label>
+        <label>Mobile number<input id="fMobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></label>
+        <label>Village<input id="fVillage" placeholder="e.g. Nanded"></label>
+        <label>Crop<select id="fCrop"></select></label>
+        <label>Expected quantity (quintals)<input id="fQty" type="number" min="1" value="18"></label>
+        <label>Preferred procurement centre<select id="fCenter"></select></label>
+      </div>
+      <button class="btn" id="checkBtn">Check Capacity &amp; Find Slot</button>
+      <div id="recoBox"></div>
+    </div>
+
+    <div class="panel hidden" id="statusPanel">
+      <div class="eyebrow">YOUR PROCUREMENT JOURNEY</div><h1>Slot &amp; live status</h1>
+      <div class="token-card"><div class="token-code" id="tokenCode">—</div><div id="tokenMeta">—</div></div>
+      <div class="queue-box"><div class="queue-count" id="queueCount">0</div><div><b>farmers ahead of you</b><div class="muted">Estimated wait: <span id="waitEst">—</span></div></div></div>
+      <div class="status-plain" id="statusPlain">—</div>
+      <div class="timeline" id="timeline"></div>
+      <button class="btn secondary" id="newBookingBtn">Register another crop</button>
+    </div>
+  </section>
+
+  <!-- OFFICER -->
+  <section id="view-officer" class="view hidden">
+    <div class="panel">
+      <div class="eyebrow">PROCUREMENT OFFICER</div><h1>Centre operations</h1>
+      <div class="grid2"><label>Centre<select id="officerCenter"></select></label><div class="officer-meta"><b>Logged in:</b> Rajesh B. Patil · Procurement Officer</div></div>
+      <div class="capacity"><div class="bar-wrap"><div class="bar" id="officerBar"></div></div><b id="officerBarLabel">—</b></div>
+      <button class="btn small secondary" id="offlineBtn">Simulate offline</button><div id="offlineBanner" class="offline hidden">Offline simulation enabled. Updates would queue locally in production.</div>
+    </div>
+    <div class="panel"><div class="eyebrow">QUEUE MANAGEMENT</div><h2>Process next farmer</h2><div id="officerQueue"></div></div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="view-admin" class="view hidden">
+    <div class="panel"><div class="eyebrow">ADMIN &amp; AUDIT</div><h1>Marathwada procurement overview</h1><p class="muted">Demo administration view using the same backend data as the farmer and officer portals.</p><div id="adminCenters"></div></div>
+    <div class="panel"><div class="eyebrow">STATUS HISTORY</div><h2>Audit log</h2><div id="auditLog"></div></div>
+    <p class="center-note"><a href="../admin/index.html" target="_blank">Open the separate Admin Dashboard ↗</a></p>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="view-compare" class="view hidden">
+    <div class="panel"><div class="eyebrow">RESEARCH NOTE</div><h1>Why Smart Mandi?</h1><p class="muted">Our reviewed systems show that procurement digitisation and institutional monitoring already exist. Our focus is the farmer-facing coordination layer.</p>
+      <div class="research-grid">
+        <article><h2>e-Samridhi — NAFED</h2><p>Procurement and silo-related digital workflows exist. Our focus adds capacity-aware slotting and farmer-visible queue/status.</p></article>
+        <article><h2>eSamyukti — NCCF</h2><p>Real-time information services and procurement workflows exist. Our prototype focuses on centre-load visibility and individual slots.</p></article>
+        <article><h2>BSE BEAM</h2><p>Institutional procurement, auction and settlement infrastructure exists. Smart Mandi is designed around the farmer journey.</p></article>
+      </div>
+      <div class="finding"><b>Core differentiator:</b> A digital token should not simply become a digital version of a physical queue. Smart Mandi derives the slot from centre capacity and exposes the queue/status to the farmer.</div>
+      <div class="future"><b>Next phase:</b> real SMS/WhatsApp/IVR, GPS/geotagged evidence and authorised government-system integrations.</div>
+    </div>
+  </section>
+</main>
+
+<footer><b>AgriPulse · Smart Mandi</b><span>SIH 2026 working prototype · Not a live government service</span></footer>
+
+<div id="modal" class="modal hidden"><div class="modal-box"><button id="closeModal" class="close">×</button><h2 id="modalTitle"></h2><p id="modalBody"></p></div></div>
+<script src="script.js"></script>
+</body>
+</html>

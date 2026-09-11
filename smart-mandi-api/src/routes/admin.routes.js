@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import db from '../db/index.js';
+const router = Router();
+const data = () => db.load();
+const farmer = (d,id) => d.farmers.find(f => f.id === id);
+router.get('/summary', (req,res) => { const d=data(); const crops={}; d.bookings.forEach(b=>crops[b.crop]=(crops[b.crop]||0)+1); const statuses={}; d.bookings.forEach(b=>statuses[b.status]=(statuses[b.status]||0)+1); res.json({farmers:d.farmers.length,bookings:d.bookings.length,crops,statuses,centers:d.centers.map(c=>({id:c.id,code:c.code,name:c.name,stations:c.stations,capacity:c.stations*Math.floor(c.operating_minutes/c.avg_min_per_farmer),bookings:d.bookings.filter(b=>b.center_id===c.id).length}))}); });
+router.get('/farmers', (req,res) => res.json(data().farmers));
+router.get('/bookings', (req,res) => { const d=data(); res.json(d.bookings.map(b=>({...b,farmer_name:farmer(d,b.farmer_id)?.name||'Unknown',center_name:d.centers.find(c=>c.id===b.center_id)?.name||'Unknown'}))); });
+router.get('/audit-log', (req,res) => res.json(data().status_log));
+export default router;
