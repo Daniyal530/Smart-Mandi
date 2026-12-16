@@ -13,8 +13,8 @@ A working prototype for capacity-aware agricultural procurement scheduling and f
 - Admin overview and audit history
 - Separate Admin Dashboard
 
-## Prototype vs production
-This repository is an SIH 2026 prototype. SMS is simulated in the backend console. Photo evidence is simulated. Real SMS/WhatsApp/IVR, GPS/geotagging, authentication, persistent database and authorised government-system integrations are planned for later deployment phases.
+## Prototype limitations
+This is a college/SIH 2026 demonstration prototype, not an official government service. Data is stored in a local JSON file and may be lost on redeploy/restart depending on hosting storage. It is not safe for concurrent real-world procurement. There is no real farmer/admin authentication, SMS delivery, photo upload, GPS verification or bank payment integration. Officer and admin screens are demonstration interfaces only. Do not enter real personal or financial data. A `paid` status is a workflow simulation, not proof of payment. The seed command overwrites the demo data file; use it only when intentionally resetting local demo data.
 
 ## Run locally
 1. Open `smart-mandi-api` in a terminal.
