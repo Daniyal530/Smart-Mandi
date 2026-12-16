@@ -22,7 +22,7 @@ function init(){
   document.querySelectorAll('[data-modal]').forEach(a=>a.onclick=e=>{e.preventDefault();openModal(a.dataset.modal)});$('closeModal').onclick=closeModal;$('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
   load();
 }
-async function load(){try{centers=await api('/centers');fillCenters();await refreshAll();if(booking)refreshBooking();}catch(e){$('recoBox').innerHTML=`<div class="warning">Backend not connected. Start <b>npm start</b> inside smart-mandi-api.</div>`}}
+async function load(){try{centers=await api('/centers');fillCenters();if(booking){show('regPanel',false);show('statusPanel',true);}await refreshAll();if(booking)await refreshBooking();}catch(e){$('recoBox').innerHTML=`<div class="warning">Backend not connected. Start <b>npm start</b> inside smart-mandi-api.</div>`}}
 function fillCenters(){
   $('fCenter').innerHTML=centers.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
   $('officerCenter').innerHTML=centers.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
