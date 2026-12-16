@@ -19,7 +19,7 @@ This repository is an SIH 2026 prototype. SMS is simulated in the backend consol
 ## Run locally
 1. Open `smart-mandi-api` in a terminal.
 2. Run `npm install`.
-3. Run `npm run seed`.
+3. Optional: run `npm run seed` only if you want to reset/create sample demo data. This overwrites the current JSON demo data.
 4. Run `npm start`.
 5. Open `frontend/index.html`.
 6. Open `admin/index.html` for the separate admin dashboard.
