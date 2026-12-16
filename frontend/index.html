@@ -2,7 +2,8 @@
 <html lang="en" id="htmlRoot">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Smart Mandi | AgriPulse</title>
+  <title>Smart Mandi | AgriPulse SIH Prototype</title>
+  <meta name="description" content="Smart Mandi college prototype for farmer procurement slot booking and status tracking.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,8 +15,8 @@
     <div class="tools"><span>Text Size</span><button id="zoomOut">A-</button><button id="zoomReset">A</button><button id="zoomIn">A+</button><div class="lang"><button class="active" data-lang="en">English</button><button data-lang="mr">मराठी</button></div></div>
   </div>
   <div class="brand-wrap">
-    <div class="brand"><div class="emblem">महा</div><div><div class="dept">Department of Cooperation, Marketing &amp; Textiles — Government of Maharashtra</div><div class="brand-name">Smart Mandi</div><div class="subtitle">Capacity-aware procurement scheduling &amp; status tracking</div></div></div>
-    <div class="badges"><span>Digital Maharashtra</span><span>SIH 2026 Prototype</span></div>
+    <div class="brand"><div class="emblem">SM</div><div><div class="dept">AGRIPULSE · STUDENT INNOVATION PROJECT</div><div class="brand-name">Smart Mandi</div><div class="subtitle">Farmer procurement scheduling &amp; status tracking</div></div></div>
+    <div class="badges"><span>AgriTech Demo</span><span>SIH 2026 · College Project</span></div>
   </div>
   <nav id="roleTabs" class="nav">
     <button class="tab active" data-role="farmer">Farmer Portal</button>
@@ -25,7 +26,7 @@
   </nav>
 </header>
 
-<div class="notice"><b>NOTICE</b><span>Kharif registration is open at APMC Nanded and APMC Parbhani for the crops shown below. This is an SIH 2026 prototype, not a live government service.</span></div>
+<div class="notice"><b>NOTICE</b><span>Demonstration environment using sample procurement centres and simulated workflow updates. Not an official government service.</span></div>
 
 <main id="mainContent">
   <!-- FARMER -->
@@ -59,7 +60,7 @@
   <section id="view-officer" class="view hidden">
     <div class="panel">
       <div class="eyebrow">PROCUREMENT OFFICER</div><h1>Centre operations</h1>
-      <div class="grid2"><label>Centre<select id="officerCenter"></select></label><div class="officer-meta"><b>Logged in:</b> Rajesh B. Patil · Procurement Officer</div></div>
+      <div class="grid2"><label>Centre<select id="officerCenter"></select></label><div class="officer-meta"><b>Demo role:</b> Procurement Officer (sample access; no real login)</div></div>
       <div class="capacity"><div class="bar-wrap"><div class="bar" id="officerBar"></div></div><b id="officerBarLabel">—</b></div>
       <button class="btn small secondary" id="offlineBtn">Simulate offline</button><div id="offlineBanner" class="offline hidden">Offline simulation enabled. Updates would queue locally in production.</div>
     </div>
@@ -68,7 +69,7 @@
 
   <!-- ADMIN -->
   <section id="view-admin" class="view hidden">
-    <div class="panel"><div class="eyebrow">ADMIN &amp; AUDIT</div><h1>Marathwada procurement overview</h1><p class="muted">Demo administration view using the same backend data as the farmer and officer portals.</p><div id="adminCenters"></div></div>
+    <div class="panel"><div class="eyebrow">ADMIN &amp; AUDIT · DEMO</div><h1>Procurement overview</h1><p class="muted">Sample administration view using prototype data. This page is not access-controlled.</p><div id="adminCenters"></div></div>
     <div class="panel"><div class="eyebrow">STATUS HISTORY</div><h2>Audit log</h2><div id="auditLog"></div></div>
     <p class="center-note"><a href="../admin/index.html" target="_blank">Open the separate Admin Dashboard ↗</a></p>
   </section>
