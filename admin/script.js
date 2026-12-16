@@ -1,3 +1,9 @@
+const DEMO_ADMIN_USER='admin';
+const DEMO_ADMIN_PASS='mandi2026';
+const isDemoLoggedIn=()=>sessionStorage.getItem('smartMandiDemoAdmin')==='true';
+function showDashboard(){document.getElementById('loginScreen').classList.toggle('hidden',isDemoLoggedIn());document.getElementById('dashboard').classList.toggle('hidden',!isDemoLoggedIn());}
+document.getElementById('loginForm').addEventListener('submit',event=>{event.preventDefault();const user=document.getElementById('adminUser').value.trim();const pass=document.getElementById('adminPass').value;const error=document.getElementById('loginError');if(user===DEMO_ADMIN_USER&&pass===DEMO_ADMIN_PASS){sessionStorage.setItem('smartMandiDemoAdmin','true');error.textContent='';showDashboard();loadDashboard();}else{error.textContent='Incorrect demo username or password.';}});
+document.getElementById('logout').addEventListener('click',()=>{sessionStorage.removeItem('smartMandiDemoAdmin');showDashboard();});
 const API = window.SMART_MANDI_API || ((location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? 'http://localhost:3000/api' : 'https://smart-mandi-xbaz.onrender.com/api');
 const $ = id => document.getElementById(id);
 const get = async path => {

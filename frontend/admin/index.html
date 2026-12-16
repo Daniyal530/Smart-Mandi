@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Mandi | Demo Admin Login</title><meta name="description" content="Demo login and sample admin dashboard for the Smart Mandi college prototype."><link rel="stylesheet" href="style.css"></head>
+<body>
+<section id="loginScreen" class="login-screen">
+  <div class="login-photo" role="img" aria-label="Agricultural field"></div>
+  <form id="loginForm" class="login-card">
+    <div class="login-brand">SM</div>
+    <small>AGRIPULSE · SIH 2026 COLLEGE PROTOTYPE</small>
+    <h1>Admin Login</h1>
+    <p>Sign in to view the Smart Mandi demonstration dashboard.</p>
+    <label for="adminUser">Username</label><input id="adminUser" name="username" autocomplete="username" required placeholder="Enter demo username">
+    <label for="adminPass">Password</label><input id="adminPass" name="password" type="password" autocomplete="current-password" required placeholder="Enter demo password">
+    <button type="submit">Sign in to dashboard</button>
+    <p id="loginError" class="login-error" role="alert" aria-live="polite"></p>
+    <div class="demo-credentials"><b>Demo credentials</b><br>Username: <code>admin</code><br>Password: <code>mandi2026</code></div>
+    <p class="login-disclaimer">Prototype-only login. This client-side demo gate is not secure authentication and must not protect real farmer data.</p>
+    <a href="../frontend/index.html">← Back to Farmer / Officer Portal</a>
+  </form>
+</section>
+<div id="dashboard" class="hidden">
+<header><div><small>AgriPulse · SIH 2026 College Prototype</small><h1>Smart Mandi — Demo Admin Dashboard</h1><p>Sample procurement overview · Demo access only, not secure authentication</p></div><div class="header-actions"><a href="../frontend/index.html">← Farmer / Officer Portal</a><button id="logout" type="button">Logout</button></div></header>
+<main>
+  <div class="toolbar"><span>Live prototype data</span><button id="refresh">Refresh</button></div>
+  <div id="cards" class="cards"></div>
+  <div class="grid"><section><h2>Procurement Centers</h2><div id="centers"></div></section><section><h2>Crop Registrations</h2><div id="crops"></div></section></div>
+  <section><h2>Registered Farmers</h2><div class="table-wrap" id="farmers"></div></section>
+  <section><h2>Bookings</h2><div class="table-wrap" id="bookings"></div></section>
+  <section><h2>Audit Log</h2><div class="table-wrap" id="audit"></div></section>
+</main></div><script src="script.js"></script></body></html>
